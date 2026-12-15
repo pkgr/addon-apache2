@@ -269,7 +269,9 @@ export SERVER_USER="${web_user}"
 export SERVER_GROUP="${web_group}"
 export SERVER_PATH_PREFIX="${server_path_prefix}"
 CONF
-	chown ${APP_USER}.${APP_GROUP} "$CONF"
+	# The app CLI loads this file, also as root: only root may write it.
+	chown root:${APP_GROUP} "$CONF"
+	chmod 0640 "$CONF"
 
 	enable_apache2_mod "proxy"
 	enable_apache2_mod "proxy_http"

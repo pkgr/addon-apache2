@@ -35,7 +35,9 @@ install_apache2_server() {
 create_conf_dir() {
 	local dir="/etc/${APP_NAME}/addons/apache2"
 	mkdir -p "$dir"
-	chown -R ${APP_USER}.${APP_GROUP} "$dir"
+	# Apache loads these files as root: only root may write them.
+	chown -R root:${APP_GROUP} "$dir"
+	chmod 0750 "$dir"
 }
 
 create_conf_dir
